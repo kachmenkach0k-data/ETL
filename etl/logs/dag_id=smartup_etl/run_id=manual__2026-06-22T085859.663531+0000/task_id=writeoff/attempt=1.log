@@ -1,0 +1,38 @@
+[2026-06-22T09:01:12.880+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-22T09:01:12.937+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: smartup_etl.writeoff manual__2026-06-22T08:58:59.663531+00:00 [queued]>
+[2026-06-22T09:01:12.954+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: smartup_etl.writeoff manual__2026-06-22T08:58:59.663531+00:00 [queued]>
+[2026-06-22T09:01:12.956+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-06-22T09:01:12.977+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): writeoff> on 2026-06-22 08:58:59.663531+00:00
+[2026-06-22T09:01:12.998+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=319) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-06-22T09:01:12.996+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'smartup_etl', 'writeoff', 'manual__2026-06-22T08:58:59.663531+00:00', '--job-id', '23', '--raw', '--subdir', 'DAGS_FOLDER/smartup_etl_dag.py', '--cfg-path', '/tmp/tmpf5u4qtf5']
+[2026-06-22T09:01:13.003+0000] {standard_task_runner.py:63} INFO - Started process 328 to run task
+[2026-06-22T09:01:13.003+0000] {standard_task_runner.py:91} INFO - Job 23: Subtask writeoff
+[2026-06-22T09:01:13.099+0000] {task_command.py:426} INFO - Running <TaskInstance: smartup_etl.writeoff manual__2026-06-22T08:58:59.663531+00:00 [running]> on host af1f5bb25d10
+[2026-06-22T09:01:13.220+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='smartup-etl' AIRFLOW_CTX_DAG_ID='smartup_etl' AIRFLOW_CTX_TASK_ID='writeoff' AIRFLOW_CTX_EXECUTION_DATE='2026-06-22T08:58:59.663531+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-22T08:58:59.663531+00:00'
+[2026-06-22T09:01:13.223+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-22T09:01:13.584+0000] {logging_mixin.py:188} INFO - === Writeoff pipeline ===
+[2026-06-22T09:01:16.572+0000] {logging_mixin.py:188} INFO - [OK] 1 ta yozuv olindi
+[2026-06-22T09:01:16.589+0000] {logging_mixin.py:188} WARNING - /opt/airflow/pipelines/writeoff.py:21 SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+[2026-06-22T09:01:16.593+0000] {logging_mixin.py:188} WARNING - /opt/airflow/pipelines/writeoff.py:22 SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+[2026-06-22T09:01:16.595+0000] {logging_mixin.py:188} WARNING - /opt/airflow/pipelines/writeoff.py:23 SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+[2026-06-22T09:01:16.862+0000] {logging_mixin.py:188} INFO - [DB] 'writeoff' — 1 ta qator yuklandi.
+[2026-06-22T09:01:16.895+0000] {logging_mixin.py:188} INFO - [DB] 'writeoff_items' — 1 ta qator yuklandi.
+[2026-06-22T09:01:16.896+0000] {logging_mixin.py:188} INFO - === Writeoff pipeline tugadi ===
+[2026-06-22T09:01:16.898+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-06-22T09:01:16.899+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-22T09:01:16.915+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=smartup_etl, task_id=writeoff, run_id=manual__2026-06-22T08:58:59.663531+00:00, execution_date=20260622T085859, start_date=20260622T090112, end_date=20260622T090116
+[2026-06-22T09:01:16.958+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-22T09:01:16.991+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-22T09:01:16.995+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

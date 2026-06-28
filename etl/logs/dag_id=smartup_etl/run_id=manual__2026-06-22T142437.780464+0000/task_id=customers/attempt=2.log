@@ -1,0 +1,91 @@
+[2026-06-22T14:29:45.531+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-22T14:29:45.567+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: smartup_etl.customers manual__2026-06-22T14:24:37.780464+00:00 [queued]>
+[2026-06-22T14:29:45.576+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: smartup_etl.customers manual__2026-06-22T14:24:37.780464+00:00 [queued]>
+[2026-06-22T14:29:45.578+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2026-06-22T14:29:45.595+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): customers> on 2026-06-22 14:24:37.780464+00:00
+[2026-06-22T14:29:45.609+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=1001) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-06-22T14:29:45.608+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'smartup_etl', 'customers', 'manual__2026-06-22T14:24:37.780464+00:00', '--job-id', '26', '--raw', '--subdir', 'DAGS_FOLDER/smartup_etl_dag.py', '--cfg-path', '/tmp/tmpeeo6hy9i']
+[2026-06-22T14:29:45.611+0000] {standard_task_runner.py:63} INFO - Started process 1003 to run task
+[2026-06-22T14:29:45.612+0000] {standard_task_runner.py:91} INFO - Job 26: Subtask customers
+[2026-06-22T14:29:45.702+0000] {task_command.py:426} INFO - Running <TaskInstance: smartup_etl.customers manual__2026-06-22T14:24:37.780464+00:00 [running]> on host 0654d3aa562b
+[2026-06-22T14:29:45.818+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='smartup-etl' AIRFLOW_CTX_DAG_ID='smartup_etl' AIRFLOW_CTX_TASK_ID='customers' AIRFLOW_CTX_EXECUTION_DATE='2026-06-22T14:24:37.780464+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-22T14:24:37.780464+00:00'
+[2026-06-22T14:29:45.820+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-22T14:29:46.070+0000] {logging_mixin.py:188} INFO - === Natural person pipeline ===
+[2026-06-22T14:29:46.073+0000] {logging_mixin.py:188} INFO - [FETCH] https://smartup.online/b/anor/mxsx/mr/natural_person$export
+[2026-06-22T14:30:36.601+0000] {logging_mixin.py:188} INFO - [OK] 1116 ta yozuv olindi
+[2026-06-22T14:30:36.629+0000] {logging_mixin.py:188} INFO - [OK] 1116 ta yozuv olindi
+[2026-06-22T14:30:37.709+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-22T14:30:37.710+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1910, in _execute_context
+    self.dialect.do_execute(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 736, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column "id" does not exist
+LINE 3:             WHERE "id" IN (SELECT "id" FROM "_temp_natural_p...
+                                          ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/pipelines/customers.py", line 132, in run
+    save_to_db(customers, "natural_person")
+  File "/opt/airflow/loader.py", line 97, in save_to_db
+    conn.execute(text(f"""
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1385, in execute
+    return meth(self, multiparams, params, _EMPTY_EXECUTION_OPTS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 334, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1577, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1953, in _execute_context
+    self._handle_dbapi_exception(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2134, in _handle_dbapi_exception
+    util.raise_(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1910, in _execute_context
+    self.dialect.do_execute(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 736, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column "id" does not exist
+LINE 3:             WHERE "id" IN (SELECT "id" FROM "_temp_natural_p...
+                                          ^
+
+[SQL: 
+            DELETE FROM "natural_person"
+            WHERE "id" IN (SELECT "id" FROM "_temp_natural_person");
+        ]
+(Background on this error at: https://sqlalche.me/e/14/f405)
+[2026-06-22T14:30:37.737+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=smartup_etl, task_id=customers, run_id=manual__2026-06-22T14:24:37.780464+00:00, execution_date=20260622T142437, start_date=20260622T142945, end_date=20260622T143037
+[2026-06-22T14:30:37.751+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 26 for task customers ((psycopg2.errors.UndefinedColumn) column "id" does not exist
+LINE 3:             WHERE "id" IN (SELECT "id" FROM "_temp_natural_p...
+                                          ^
+
+[SQL: 
+            DELETE FROM "natural_person"
+            WHERE "id" IN (SELECT "id" FROM "_temp_natural_person");
+        ]
+(Background on this error at: https://sqlalche.me/e/14/f405); 1003)
+[2026-06-22T14:30:37.818+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-22T14:30:37.845+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-22T14:30:37.848+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

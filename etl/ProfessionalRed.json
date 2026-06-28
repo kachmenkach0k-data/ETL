@@ -1,0 +1,40 @@
+{
+  "name": "Professional Red Dashboard",
+  "dataColors": [
+    "#C0392B",
+    "#E74C3C",
+    "#EC7063",
+    "#F1948A",
+    "#2C3E50",
+    "#5D6D7E",
+    "#95A5A6",
+    "#BDC3C7"
+  ],
+  "background": "#F6F8FC",
+  "foreground": "#2C3E50",
+  "tableAccent": "#C0392B",
+  "good": "#2ECC71",
+  "neutral": "#F39C12",
+  "bad": "#E74C3C",
+  "maximum": "#C0392B",
+  "center": "#F6F8FC",
+  "minimum": "#FFFFFF",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI",
+            "fontSize": 16,
+            "color": {
+              "solid": {
+                "color": "#2C3E50"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

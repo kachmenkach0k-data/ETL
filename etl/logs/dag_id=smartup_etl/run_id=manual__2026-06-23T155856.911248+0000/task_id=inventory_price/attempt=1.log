@@ -1,0 +1,23 @@
+[2026-06-23T15:58:58.622+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-23T15:58:58.676+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: smartup_etl.inventory_price manual__2026-06-23T15:58:56.911248+00:00 [queued]>
+[2026-06-23T15:58:58.698+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: smartup_etl.inventory_price manual__2026-06-23T15:58:56.911248+00:00 [queued]>
+[2026-06-23T15:58:58.699+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-06-23T15:58:58.725+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): inventory_price> on 2026-06-23 15:58:56.911248+00:00
+[2026-06-23T15:58:58.746+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=2213) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-06-23T15:58:58.742+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'smartup_etl', 'inventory_price', 'manual__2026-06-23T15:58:56.911248+00:00', '--job-id', '156', '--raw', '--subdir', 'DAGS_FOLDER/smartup_etl_dag.py', '--cfg-path', '/tmp/tmphgwqw7uc']
+[2026-06-23T15:58:58.748+0000] {standard_task_runner.py:63} INFO - Started process 2222 to run task
+[2026-06-23T15:58:58.748+0000] {standard_task_runner.py:91} INFO - Job 156: Subtask inventory_price
+[2026-06-23T15:58:58.883+0000] {task_command.py:426} INFO - Running <TaskInstance: smartup_etl.inventory_price manual__2026-06-23T15:58:56.911248+00:00 [running]> on host 786aeb210a1e
+[2026-06-23T15:58:59.060+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='smartup-etl' AIRFLOW_CTX_DAG_ID='smartup_etl' AIRFLOW_CTX_TASK_ID='inventory_price' AIRFLOW_CTX_EXECUTION_DATE='2026-06-23T15:58:56.911248+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-23T15:58:56.911248+00:00'
+[2026-06-23T15:58:59.062+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-23T15:58:59.479+0000] {logging_mixin.py:188} INFO - === Inventory price ===
+[2026-06-23T15:58:59.484+0000] {logging_mixin.py:188} INFO - [FETCH] https://smartup.online/b/anor/api/v2/mkf/product_price$export
+[2026-06-23T15:59:01.590+0000] {logging_mixin.py:188} INFO - [OK] 1208 ta yozuv olindi
+[2026-06-23T15:59:01.688+0000] {logging_mixin.py:188} INFO - [OK] 2759 ta yozuv
+[2026-06-23T15:59:02.296+0000] {logging_mixin.py:188} INFO - [DB] 'inventory_price' — 2759 ta qator yuklandi.
+[2026-06-23T15:59:02.297+0000] {logging_mixin.py:188} INFO - === Tugadi ===
+[2026-06-23T15:59:02.298+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-06-23T15:59:02.300+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-23T15:59:02.322+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=smartup_etl, task_id=inventory_price, run_id=manual__2026-06-23T15:58:56.911248+00:00, execution_date=20260623T155856, start_date=20260623T155858, end_date=20260623T155902
+[2026-06-23T15:59:02.381+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-23T15:59:02.410+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

@@ -1,0 +1,22 @@
+[2026-06-22T10:14:46.731+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-22T10:14:46.768+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: smartup_etl.payment_from_client manual__2026-06-22T10:08:17.616905+00:00 [queued]>
+[2026-06-22T10:14:46.782+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: smartup_etl.payment_from_client manual__2026-06-22T10:08:17.616905+00:00 [queued]>
+[2026-06-22T10:14:46.784+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-06-22T10:14:46.798+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): payment_from_client> on 2026-06-22 10:08:17.616905+00:00
+[2026-06-22T10:14:46.809+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=397) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-06-22T10:14:46.810+0000] {standard_task_runner.py:63} INFO - Started process 399 to run task
+[2026-06-22T10:14:46.809+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'smartup_etl', 'payment_from_client', 'manual__2026-06-22T10:08:17.616905+00:00', '--job-id', '27', '--raw', '--subdir', 'DAGS_FOLDER/smartup_etl_dag.py', '--cfg-path', '/tmp/tmpbv_98re3']
+[2026-06-22T10:14:46.812+0000] {standard_task_runner.py:91} INFO - Job 27: Subtask payment_from_client
+[2026-06-22T10:14:46.891+0000] {task_command.py:426} INFO - Running <TaskInstance: smartup_etl.payment_from_client manual__2026-06-22T10:08:17.616905+00:00 [running]> on host 2102c4a3ead6
+[2026-06-22T10:14:47.011+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='smartup-etl' AIRFLOW_CTX_DAG_ID='smartup_etl' AIRFLOW_CTX_TASK_ID='payment_from_client' AIRFLOW_CTX_EXECUTION_DATE='2026-06-22T10:08:17.616905+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-22T10:08:17.616905+00:00'
+[2026-06-22T10:14:47.013+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-22T10:14:47.213+0000] {logging_mixin.py:188} INFO - === Payment from client pipeline boshlandi ===
+[2026-06-22T10:14:56.894+0000] {logging_mixin.py:188} INFO - [OK] 2 ta yozuv olindi
+[2026-06-22T10:14:57.094+0000] {logging_mixin.py:188} INFO - [DB] 'payment_from_client' — 2 ta qator yuklandi.
+[2026-06-22T10:14:57.095+0000] {logging_mixin.py:188} INFO - === Payment from client pipeline tugadi ===
+[2026-06-22T10:14:57.096+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-06-22T10:14:57.097+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-22T10:14:57.111+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=smartup_etl, task_id=payment_from_client, run_id=manual__2026-06-22T10:08:17.616905+00:00, execution_date=20260622T100817, start_date=20260622T101446, end_date=20260622T101457
+[2026-06-22T10:14:57.173+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-22T10:14:57.204+0000] {taskinstance.py:3498} INFO - 2 downstream tasks scheduled from follow-on schedule check
+[2026-06-22T10:14:57.207+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

@@ -1,0 +1,73 @@
+[2026-06-22T09:42:30.116+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-22T09:42:30.165+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: smartup_etl.legal_entity manual__2026-06-22T09:36:49.436200+00:00 [queued]>
+[2026-06-22T09:42:30.179+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: smartup_etl.legal_entity manual__2026-06-22T09:36:49.436200+00:00 [queued]>
+[2026-06-22T09:42:30.180+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2026-06-22T09:42:30.200+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): legal_entity> on 2026-06-22 09:36:49.436200+00:00
+[2026-06-22T09:42:30.215+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=343) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-06-22T09:42:30.215+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'smartup_etl', 'legal_entity', 'manual__2026-06-22T09:36:49.436200+00:00', '--job-id', '21', '--raw', '--subdir', 'DAGS_FOLDER/smartup_etl_dag.py', '--cfg-path', '/tmp/tmp27b565vx']
+[2026-06-22T09:42:30.218+0000] {standard_task_runner.py:63} INFO - Started process 345 to run task
+[2026-06-22T09:42:30.219+0000] {standard_task_runner.py:91} INFO - Job 21: Subtask legal_entity
+[2026-06-22T09:42:30.325+0000] {task_command.py:426} INFO - Running <TaskInstance: smartup_etl.legal_entity manual__2026-06-22T09:36:49.436200+00:00 [running]> on host f1d842b5a7e8
+[2026-06-22T09:42:30.439+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='smartup-etl' AIRFLOW_CTX_DAG_ID='smartup_etl' AIRFLOW_CTX_TASK_ID='legal_entity' AIRFLOW_CTX_EXECUTION_DATE='2026-06-22T09:36:49.436200+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-22T09:36:49.436200+00:00'
+[2026-06-22T09:42:30.442+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-22T09:42:30.458+0000] {logging_mixin.py:188} INFO - === Legal Entity pipeline ===
+[2026-06-22T09:42:30.461+0000] {logging_mixin.py:188} INFO - [FETCH] https://smartup.online/b/anor/mxsx/mr/legal_person$export
+[2026-06-22T09:45:18.406+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-22T09:45:18.408+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/models.py", line 816, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/home/airflow/.local/lib/python3.12/site-packages/urllib3/response.py", line 1040, in stream
+    yield from self.read_chunked(amt, decode_content=decode_content)
+  File "/home/airflow/.local/lib/python3.12/site-packages/urllib3/response.py", line 1184, in read_chunked
+    self._update_chunk_length()
+  File "/home/airflow/.local/lib/python3.12/site-packages/urllib3/response.py", line 1119, in _update_chunk_length
+    raise ProtocolError("Response ended prematurely") from None
+urllib3.exceptions.ProtocolError: Response ended prematurely
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/pipelines/legal_entity.py", line 88, in run
+    raw = fetch(ENDPOINTS["legal_entity"], get_headers(), key="legal_person")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/client.py", line 18, in fetch
+    response = requests.get(url, headers=headers, timeout=TIMEOUT)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/sessions.py", line 747, in send
+    r.content
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/models.py", line 899, in content
+    self._content = b"".join(self.iter_content(CONTENT_CHUNK_SIZE)) or b""
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/models.py", line 818, in generate
+    raise ChunkedEncodingError(e)
+requests.exceptions.ChunkedEncodingError: Response ended prematurely
+[2026-06-22T09:45:18.693+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=smartup_etl, task_id=legal_entity, run_id=manual__2026-06-22T09:36:49.436200+00:00, execution_date=20260622T093649, start_date=20260622T094230, end_date=20260622T094518
+[2026-06-22T09:45:18.711+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 21 for task legal_entity (Response ended prematurely; 345)
+[2026-06-22T09:45:18.731+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-22T09:45:18.759+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-22T09:45:18.762+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

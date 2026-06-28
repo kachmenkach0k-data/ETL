@@ -1,0 +1,90 @@
+[2026-06-22T12:46:42.069+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-22T12:46:42.122+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: smartup_etl.products manual__2026-06-22T12:46:40.699538+00:00 [queued]>
+[2026-06-22T12:46:42.144+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: smartup_etl.products manual__2026-06-22T12:46:40.699538+00:00 [queued]>
+[2026-06-22T12:46:42.146+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-06-22T12:46:42.170+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): products> on 2026-06-22 12:46:40.699538+00:00
+[2026-06-22T12:46:42.184+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=370) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-06-22T12:46:42.183+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'smartup_etl', 'products', 'manual__2026-06-22T12:46:40.699538+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/smartup_etl_dag.py', '--cfg-path', '/tmp/tmpqlg9dmj4']
+[2026-06-22T12:46:42.187+0000] {standard_task_runner.py:63} INFO - Started process 372 to run task
+[2026-06-22T12:46:42.187+0000] {standard_task_runner.py:91} INFO - Job 6: Subtask products
+[2026-06-22T12:46:42.290+0000] {task_command.py:426} INFO - Running <TaskInstance: smartup_etl.products manual__2026-06-22T12:46:40.699538+00:00 [running]> on host 8927881e4504
+[2026-06-22T12:46:42.398+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='smartup-etl' AIRFLOW_CTX_DAG_ID='smartup_etl' AIRFLOW_CTX_TASK_ID='products' AIRFLOW_CTX_EXECUTION_DATE='2026-06-22T12:46:40.699538+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-22T12:46:40.699538+00:00'
+[2026-06-22T12:46:42.400+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-22T12:46:42.416+0000] {logging_mixin.py:188} INFO - === Products pipeline ===
+[2026-06-22T12:46:42.420+0000] {logging_mixin.py:188} INFO - [FETCH] https://smartup.online/b/anor/mxsx/mr/inventory$export
+[2026-06-22T12:47:44.366+0000] {logging_mixin.py:188} INFO - [OK] 17887 ta yozuv olindi
+[2026-06-22T12:47:44.800+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-22T12:47:44.801+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1910, in _execute_context
+    self.dialect.do_execute(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 736, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column "id" does not exist
+LINE 3:             WHERE "id" IN (SELECT "id" FROM "_temp_products"...
+                                          ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/pipelines/products.py", line 242, in run
+    save_to_db(dim.drop(columns=["groups", "inventory_kinds", "sector_codes"], errors='ignore'), "products")
+  File "/opt/airflow/loader.py", line 97, in save_to_db
+    conn.execute(text(f"""
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1385, in execute
+    return meth(self, multiparams, params, _EMPTY_EXECUTION_OPTS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 334, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1577, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1953, in _execute_context
+    self._handle_dbapi_exception(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2134, in _handle_dbapi_exception
+    util.raise_(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1910, in _execute_context
+    self.dialect.do_execute(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 736, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column "id" does not exist
+LINE 3:             WHERE "id" IN (SELECT "id" FROM "_temp_products"...
+                                          ^
+
+[SQL: 
+            DELETE FROM "products"
+            WHERE "id" IN (SELECT "id" FROM "_temp_products");
+        ]
+(Background on this error at: https://sqlalche.me/e/14/f405)
+[2026-06-22T12:47:44.825+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=smartup_etl, task_id=products, run_id=manual__2026-06-22T12:46:40.699538+00:00, execution_date=20260622T124640, start_date=20260622T124642, end_date=20260622T124744
+[2026-06-22T12:47:44.839+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 6 for task products ((psycopg2.errors.UndefinedColumn) column "id" does not exist
+LINE 3:             WHERE "id" IN (SELECT "id" FROM "_temp_products"...
+                                          ^
+
+[SQL: 
+            DELETE FROM "products"
+            WHERE "id" IN (SELECT "id" FROM "_temp_products");
+        ]
+(Background on this error at: https://sqlalche.me/e/14/f405); 372)
+[2026-06-22T12:47:44.893+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-22T12:47:44.922+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-22T12:47:44.924+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

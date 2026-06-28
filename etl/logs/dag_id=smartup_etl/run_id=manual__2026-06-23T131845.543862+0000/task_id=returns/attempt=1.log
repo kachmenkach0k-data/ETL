@@ -1,0 +1,22 @@
+[2026-06-23T13:19:24.861+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-23T13:19:24.912+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: smartup_etl.returns manual__2026-06-23T13:18:45.543862+00:00 [queued]>
+[2026-06-23T13:19:24.927+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: smartup_etl.returns manual__2026-06-23T13:18:45.543862+00:00 [queued]>
+[2026-06-23T13:19:24.936+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-06-23T13:19:24.957+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): returns> on 2026-06-23 13:18:45.543862+00:00
+[2026-06-23T13:19:24.975+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=314) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-06-23T13:19:24.972+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'smartup_etl', 'returns', 'manual__2026-06-23T13:18:45.543862+00:00', '--job-id', '96', '--raw', '--subdir', 'DAGS_FOLDER/smartup_etl_dag.py', '--cfg-path', '/tmp/tmp7nzp8uea']
+[2026-06-23T13:19:24.978+0000] {standard_task_runner.py:91} INFO - Job 96: Subtask returns
+[2026-06-23T13:19:24.978+0000] {standard_task_runner.py:63} INFO - Started process 322 to run task
+[2026-06-23T13:19:25.088+0000] {task_command.py:426} INFO - Running <TaskInstance: smartup_etl.returns manual__2026-06-23T13:18:45.543862+00:00 [running]> on host 786aeb210a1e
+[2026-06-23T13:19:25.232+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='smartup-etl' AIRFLOW_CTX_DAG_ID='smartup_etl' AIRFLOW_CTX_TASK_ID='returns' AIRFLOW_CTX_EXECUTION_DATE='2026-06-23T13:18:45.543862+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-23T13:18:45.543862+00:00'
+[2026-06-23T13:19:25.234+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-23T13:19:25.566+0000] {logging_mixin.py:188} INFO - === Returns ===
+[2026-06-23T13:19:28.219+0000] {logging_mixin.py:188} INFO - [DB] 'returns' — 1 ta qator yuklandi.
+[2026-06-23T13:19:28.258+0000] {logging_mixin.py:188} INFO - [DB] 'return_products' — 1 ta qator yuklandi.
+[2026-06-23T13:19:28.259+0000] {logging_mixin.py:188} INFO - === done ===
+[2026-06-23T13:19:28.260+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-06-23T13:19:28.263+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-23T13:19:28.280+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=smartup_etl, task_id=returns, run_id=manual__2026-06-23T13:18:45.543862+00:00, execution_date=20260623T131845, start_date=20260623T131924, end_date=20260623T131928
+[2026-06-23T13:19:28.329+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-23T13:19:28.362+0000] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-23T13:19:28.364+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

@@ -1,0 +1,86 @@
+[2026-06-22T14:12:01.300+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-22T14:12:01.366+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: smartup_etl.legal_entity __airflow_temporary_run_2026-06-22T14:11:59.528023+00:00__ [queued]>
+[2026-06-22T14:12:01.380+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: smartup_etl.legal_entity __airflow_temporary_run_2026-06-22T14:11:59.528023+00:00__ [queued]>
+[2026-06-22T14:12:01.381+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-06-22T14:12:01.406+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): legal_entity> on 2026-06-22 00:00:00+00:00
+[2026-06-22T14:12:01.429+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=743) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-06-22T14:12:01.432+0000] {standard_task_runner.py:63} INFO - Started process 757 to run task
+[2026-06-22T14:12:01.429+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'smartup_etl', 'legal_entity', '__airflow_temporary_run_2026-06-22T14:11:59.528023+00:00__', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/smartup_etl_dag.py', '--cfg-path', '/tmp/tmpdqjh_22q']
+[2026-06-22T14:12:01.434+0000] {standard_task_runner.py:91} INFO - Job 13: Subtask legal_entity
+[2026-06-22T14:12:01.630+0000] {task_command.py:426} INFO - Running <TaskInstance: smartup_etl.legal_entity __airflow_temporary_run_2026-06-22T14:11:59.528023+00:00__ [running]> on host 0654d3aa562b
+[2026-06-22T14:12:01.818+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='smartup-etl' AIRFLOW_CTX_DAG_ID='smartup_etl' AIRFLOW_CTX_TASK_ID='legal_entity' AIRFLOW_CTX_EXECUTION_DATE='2026-06-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='__airflow_temporary_run_2026-06-22T14:11:59.528023+00:00__'
+[2026-06-22T14:12:01.820+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-22T14:12:01.875+0000] {logging_mixin.py:188} INFO - === Legal Entity pipeline ===
+[2026-06-22T14:12:01.879+0000] {logging_mixin.py:188} INFO - [FETCH] https://smartup.online/b/anor/mxsx/mr/legal_person$export
+[2026-06-22T14:12:36.915+0000] {local_task_job_runner.py:310} WARNING - State of this instance has been externally set to None. Terminating instance.
+[2026-06-22T14:12:36.918+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-22T14:12:36.928+0000] {process_utils.py:132} INFO - Sending 15 to group 757. PIDs of all processes in the group: [757]
+[2026-06-22T14:12:36.929+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 757
+[2026-06-22T14:12:36.930+0000] {taskinstance.py:2611} ERROR - Received SIGTERM. Terminating subprocesses.
+[2026-06-22T14:12:36.932+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-22T14:12:37.168+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/pipelines/legal_entity.py", line 88, in run
+    raw = fetch(ENDPOINTS["legal_entity"], get_headers(), key="legal_person")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/client.py", line 10, in fetch
+    response = requests.post(url, headers=headers, json=body or {}, timeout=TIMEOUT)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/sessions.py", line 747, in send
+    r.content
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/models.py", line 899, in content
+    self._content = b"".join(self.iter_content(CONTENT_CHUNK_SIZE)) or b""
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/requests/models.py", line 816, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/home/airflow/.local/lib/python3.12/site-packages/urllib3/response.py", line 1040, in stream
+    yield from self.read_chunked(amt, decode_content=decode_content)
+  File "/home/airflow/.local/lib/python3.12/site-packages/urllib3/response.py", line 1184, in read_chunked
+    self._update_chunk_length()
+  File "/home/airflow/.local/lib/python3.12/site-packages/urllib3/response.py", line 1108, in _update_chunk_length
+    line = self._fp.fp.readline()  # type: ignore[union-attr]
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/ssl.py", line 1252, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/ssl.py", line 1104, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 2613, in signal_handler
+    raise AirflowTaskTerminated("Task received SIGTERM signal")
+airflow.exceptions.AirflowTaskTerminated: Task received SIGTERM signal
+[2026-06-22T14:12:37.205+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=smartup_etl, task_id=legal_entity, run_id=__airflow_temporary_run_2026-06-22T14:11:59.528023+00:00__, execution_date=20260622T000000, start_date=20260622T141201, end_date=20260622T141237
+[2026-06-22T14:12:37.220+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 13 for task legal_entity ((psycopg2.errors.ForeignKeyViolation) insert or update on table "task_fail" violates foreign key constraint "task_fail_ti_fkey"
+DETAIL:  Key (dag_id, task_id, run_id, map_index)=(smartup_etl, legal_entity, __airflow_temporary_run_2026-06-22T14:11:59.528023+00:00__, -1) is not present in table "task_instance".
+
+[SQL: INSERT INTO task_fail (task_id, dag_id, run_id, map_index, start_date, end_date, duration) VALUES (%(task_id)s, %(dag_id)s, %(run_id)s, %(map_index)s, %(start_date)s, %(end_date)s, %(duration)s) RETURNING task_fail.id]
+[parameters: {'task_id': 'legal_entity', 'dag_id': 'smartup_etl', 'run_id': '__airflow_temporary_run_2026-06-22T14:11:59.528023+00:00__', 'map_index': -1, 'start_date': datetime.datetime(2026, 6, 22, 14, 12, 1, 367209, tzinfo=Timezone('UTC')), 'end_date': datetime.datetime(2026, 6, 22, 14, 12, 37, 203992, tzinfo=Timezone('UTC')), 'duration': 35}]
+(Background on this error at: https://sqlalche.me/e/14/gkpj); 757)
+[2026-06-22T14:12:37.264+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=757, status='terminated', exitcode=1, started='14:12:00') (757) terminated with exit code 1

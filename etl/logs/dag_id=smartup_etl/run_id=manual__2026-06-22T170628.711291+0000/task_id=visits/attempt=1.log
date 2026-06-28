@@ -1,0 +1,21 @@
+[2026-06-22T17:16:05.094+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-22T17:16:05.151+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: smartup_etl.visits manual__2026-06-22T17:06:28.711291+00:00 [queued]>
+[2026-06-22T17:16:05.172+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: smartup_etl.visits manual__2026-06-22T17:06:28.711291+00:00 [queued]>
+[2026-06-22T17:16:05.173+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-06-22T17:16:05.195+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): visits> on 2026-06-22 17:06:28.711291+00:00
+[2026-06-22T17:16:05.215+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'smartup_etl', 'visits', 'manual__2026-06-22T17:06:28.711291+00:00', '--job-id', '44', '--raw', '--subdir', 'DAGS_FOLDER/smartup_etl_dag.py', '--cfg-path', '/tmp/tmpi9q93fq9']
+[2026-06-22T17:16:05.218+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=791) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-06-22T17:16:05.220+0000] {standard_task_runner.py:91} INFO - Job 44: Subtask visits
+[2026-06-22T17:16:05.221+0000] {standard_task_runner.py:63} INFO - Started process 799 to run task
+[2026-06-22T17:16:05.336+0000] {task_command.py:426} INFO - Running <TaskInstance: smartup_etl.visits manual__2026-06-22T17:06:28.711291+00:00 [running]> on host 37656fc8309b
+[2026-06-22T17:16:05.507+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='smartup-etl' AIRFLOW_CTX_DAG_ID='smartup_etl' AIRFLOW_CTX_TASK_ID='visits' AIRFLOW_CTX_EXECUTION_DATE='2026-06-22T17:06:28.711291+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-22T17:06:28.711291+00:00'
+[2026-06-22T17:16:05.509+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-22T17:16:05.879+0000] {logging_mixin.py:188} INFO - === Visits ===
+[2026-06-22T17:16:06.698+0000] {logging_mixin.py:188} INFO - [XATO] 429
+[2026-06-22T17:16:06.700+0000] {logging_mixin.py:188} INFO - [WARN]
+[2026-06-22T17:16:06.701+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-06-22T17:16:06.702+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-22T17:16:06.715+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=smartup_etl, task_id=visits, run_id=manual__2026-06-22T17:06:28.711291+00:00, execution_date=20260622T170628, start_date=20260622T171605, end_date=20260622T171606
+[2026-06-22T17:16:06.765+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-22T17:16:06.794+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-22T17:16:06.797+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
